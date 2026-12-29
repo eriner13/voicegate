@@ -31,6 +31,8 @@ versions may contain breaking changes.
 
 ### Changed
 
+- README: each integration row links to its tracking issues here and in the other repo.
+
 - Docs, SDK metadata and crate descriptions describe voicegate as software that
   runs inside the firm's own tenancy. Commercial content and competitive targets
   were removed from `docs/architecture.md`, and internal notes from

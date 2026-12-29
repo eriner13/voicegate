@@ -152,22 +152,23 @@ ledger and retention: [docs/PLAN.md](docs/PLAN.md).
 
 ## Integrations
 
-voicegate is built to plug into the rest of esploro-group rather than stand alone. Each row is
-an open issue that one person can take on; most come with a matching issue in the other repo.
+voicegate is built to plug into the rest of esploro-group rather than stand alone. Each row links
+to open issues that one person can take on, usually one here and a matching one in the other repo.
+None of these is built yet except the last two rows.
 
-| With | What the integration does | Status |
+| With | What the integration does | Issues |
 |---|---|---|
-| [regulog](https://github.com/esploro-group/regulog) | Every recording, transcript and access becomes an append-only evidence record in regulog's canonical JSON and `record_sha256` scheme, and transcripts can run regulog checks | Planned |
-| [regulus](https://github.com/esploro-group/regulus) | Retention, audit-trail and kill-switch evidence from regulus for voice agents built on Google ADK | Planned |
-| [closegate](https://github.com/esploro-group/closegate) | Human approval for sensitive actions: exports, releasing a legal hold, deletion overrides | Planned |
-| [carveout](https://github.com/esploro-group/carveout) | Redaction and surveillance rule packs applied to transcripts, with citations | Planned |
-| [lexcore](https://github.com/esploro-group/lexcore) | Recording and retention obligations as machine-checked rules, so a retention setting can be checked against the rule it implements | Planned |
-| [mpl](https://github.com/esploro-group/mpl) | The runtime layer for voice agents' tool calls | Planned |
-| [regllm](https://github.com/esploro-group/regllm) | Redacted transcripts as evaluation data for compliance models, only with the firm's opt-in | Planned |
-| [shadowdesk](https://github.com/esploro-group/shadowdesk) | Voice records next to the desk's order records, for trade reconstruction | Planned |
-| deskcore apps | Review, meeting notes and investigation files in the adviserdesk and opsdesk desktop apps | Planned |
+| [regulog](https://github.com/esploro-group/regulog) | Every recording, transcript and access becomes an append-only evidence record in regulog's format, and a folder of them can be checked as one chain | [#27](https://github.com/esploro-group/voicegate/issues/27) · [regulog#133](https://github.com/esploro-group/regulog/issues/133) |
+| [regulus](https://github.com/esploro-group/regulus) | A policy decision (`POST /v1/check`) before a job is deleted or a transcript is read, and redaction of card numbers and personal data before review or export | [#28](https://github.com/esploro-group/voicegate/issues/28) · [#29](https://github.com/esploro-group/voicegate/issues/29) · [regulus#415](https://github.com/esploro-group/regulus/issues/415) · [regulus#416](https://github.com/esploro-group/regulus/issues/416) |
+| [closegate](https://github.com/esploro-group/closegate) | Human sign-off for deleting recordings (later exports and legal-hold release), and who-can-open-recordings in closegate's periodic access review | [#30](https://github.com/esploro-group/voicegate/issues/30) · [#31](https://github.com/esploro-group/voicegate/issues/31) · [closegate#155](https://github.com/esploro-group/closegate/issues/155) · [closegate#156](https://github.com/esploro-group/closegate/issues/156) |
+| [carveout](https://github.com/esploro-group/carveout) | Check a call against a rule pack from the facts a reviewer records, and keep the decision with the job | [#32](https://github.com/esploro-group/voicegate/issues/32) · [carveout#126](https://github.com/esploro-group/carveout/issues/126) |
+| [lexcore](https://github.com/esploro-group/lexcore) | Retention presets that cite the recording rules by lexcore id and hash, then checked against a Lean model of MiFID II Art 16(7) | [#33](https://github.com/esploro-group/voicegate/issues/33) · [#34](https://github.com/esploro-group/voicegate/issues/34) · [lexcore#187](https://github.com/esploro-group/lexcore/issues/187) · [lexcore#188](https://github.com/esploro-group/lexcore/issues/188) |
+| [mpl](https://github.com/esploro-group/mpl) | A read-only MCP server for transcripts, run behind mpl's proxy so agent access is contracted, gated and recorded | [#36](https://github.com/esploro-group/voicegate/issues/36) · [mpl#59](https://github.com/esploro-group/mpl/issues/59) |
+| [regllm](https://github.com/esploro-group/regllm) | Synthetic call transcripts with reviewer labels as evaluation data for compliance models | [#35](https://github.com/esploro-group/voicegate/issues/35) · [regllm#323](https://github.com/esploro-group/regllm/issues/323) |
+| [shadowdesk](https://github.com/esploro-group/shadowdesk) | Find the recordings behind a proposal or approval, for trade reconstruction | [#37](https://github.com/esploro-group/voicegate/issues/37) · [shadowdesk#63](https://github.com/esploro-group/shadowdesk/issues/63) |
+| deskcore apps | A `voicegate-client` library for the adviserdesk and opsdesk desktop apps, and transcript excerpts with a source reference for file notes | [#38](https://github.com/esploro-group/voicegate/issues/38) · [#39](https://github.com/esploro-group/voicegate/issues/39) |
 | [tinyasr](https://github.com/dkaraush/tinyasr) | Default speech engine, vendored at a pinned commit with models pinned on Hugging Face | **Working** |
-| Kubernetes, AWS, Azure, GCP | Manifests and per-cloud guides | **Working** (manifests and guides; Terraform planned) |
+| Kubernetes, AWS, Azure, GCP | Manifests and per-cloud guides | **Working** (Terraform planned) |
 
 See the [integration issues](https://github.com/esploro-group/voicegate/issues?q=is%3Aissue+is%3Aopen+label%3Aintegration).
 

@@ -25,7 +25,7 @@ pub use control_client::{
     RecordUsageResponse,
 };
 
-/// Content types for transcript responses (Rev.ai compatible)
+/// Content types for transcript responses (following the Rev.ai job API shape)
 pub mod content_types {
     pub const TRANSCRIPT_JSON: &str = "application/vnd.rev.transcript.v1.0+json";
     pub const PLAIN_TEXT: &str = "text/plain";
