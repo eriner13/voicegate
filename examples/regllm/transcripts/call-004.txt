@@ -1,0 +1,11 @@
+Speaker 0: Adviser DEMO-A04 at DEMO Firm VG-04. Shall we work through the fictional fund case?
+
+Speaker 1: Customer DEMO-C04. What is your suggested investment?
+
+Speaker 0: For the exercise I suggest buying DEMO Fund 04.
+
+Speaker 1: Before we end, what if the rate of return is negative?
+
+Speaker 0: You can lose money on this fund. Its value could be lower than the purchase price.
+
+Speaker 1: Thank you for explaining that.

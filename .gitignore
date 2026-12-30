@@ -55,3 +55,7 @@ Thumbs.db
 
 # Documentation build
 /docs/_site/
+
+# Generated example records and Python bytecode
+/out/
+__pycache__/

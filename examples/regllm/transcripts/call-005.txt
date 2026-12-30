@@ -1,0 +1,11 @@
+Speaker 0: DEMO Firm VG-05 practice desk. Adviser DEMO-A05 speaking.
+
+Speaker 1: Customer DEMO-C05. Tell me about DEMO Certificate 05.
+
+Speaker 0: It has a target payout at the pretend maturity date. I recommend it for this exercise.
+
+Speaker 1: How often would the target payout be calculated?
+
+Speaker 0: Once at the end of the imaginary term.
+
+Speaker 1: All right. That is all I wanted to know.

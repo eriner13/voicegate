@@ -1,0 +1,11 @@
+Speaker 0: Adviser DEMO-A10 from DEMO Firm VG-10. This is our mock product discussion.
+
+Speaker 1: Customer DEMO-C10 here. I have an imaginary budget of $400.
+
+Speaker 0: Even in this hypothetical example, the entire $400 could be lost. There is no guarantee of a return.
+
+Speaker 1: That would mean the amount returned could be zero?
+
+Speaker 0: Correct. With that downside understood, I recommend considering DEMO Share 10 in this simulation.
+
+Speaker 1: No real account or trade, please.

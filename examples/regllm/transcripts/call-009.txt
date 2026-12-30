@@ -1,0 +1,11 @@
+Speaker 0: DEMO Firm VG-09, Adviser DEMO-A09. This is a simulated call.
+
+Speaker 1: Customer DEMO-C09. Could you suggest one of the fictional investment units?
+
+Speaker 0: I recommend DEMO Unit 09 for the exercise.
+
+Speaker 1: I might need to sell it early. Would that be straightforward?
+
+Speaker 0: There may be no buyer when you want to sell. You might have to hold it longer.
+
+Speaker 1: Thanks. Please end the training call.

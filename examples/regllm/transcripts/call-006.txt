@@ -1,0 +1,15 @@
+Speaker 0: DEMO Firm VG-06, Adviser DEMO-A06. Let's review the fictional unit.
+
+Speaker 1: Customer DEMO-C06. What should I know about the market?
+
+Speaker 0: Markets change over time.
+
+Speaker 1: What would you recommend in this pretend scenario?
+
+Speaker 0: I recommend purchasing DEMO Unit 06.
+
+Speaker 1: Would a market fall reduce my principal?
+
+Speaker 0: Yes, it could. Some of the amount invested might be lost.
+
+Speaker 1: Thanks. We can finish the exercise.

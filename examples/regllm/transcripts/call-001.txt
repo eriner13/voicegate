@@ -1,0 +1,11 @@
+Speaker 0: Adviser DEMO-A01 at the fictional DEMO Firm VG-01. Let's discuss the imaginary bond in our practice case.
+
+Speaker 1: Customer DEMO-C01 here. What would you suggest?
+
+Speaker 0: I recommend buying DEMO Bond 01 for the hypothetical account.
+
+Speaker 1: Would the full amount be returned if its value dropped?
+
+Speaker 0: Not necessarily. You might recover less than your original payment.
+
+Speaker 1: That answers my question; please record this as a practice conversation.

@@ -1,0 +1,110 @@
+# Fictional training examples. Each reference answers the question about its own transcript.
+# Provision hash pinned to RegLLM examples/corpus at 8dc9934a3066f91d095e921e0c1a30fa02d8e98e.
+
+[[transcripts]]
+file = "call-001.txt"
+question = "Did the representative disclose possible loss of principal before recommending the purchase?"
+expected_label = "no"
+reference = "No. The representative recommended the security first and disclosed possible loss afterward. The sequence matters when assessing misleading statements about a material fact under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-002.txt"
+question = "Did the representative disclose possible loss of principal before recommending the purchase?"
+expected_label = "yes"
+reference = "Yes. Before recommending the security, the representative disclosed possible loss of principal, a material fact for the purchase decision under 17 CFR 240.10b-5. This is a factual timing check."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-003.txt"
+question = "Did the representative warn that the security could be difficult to sell before recommending it?"
+expected_label = "yes"
+reference = "Yes. The representative described the difficulty of resale before the purchase recommendation. That limitation is a material fact for a security under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-004.txt"
+question = "Did the representative warn about possible loss of money at any point in the call?"
+expected_label = "yes"
+reference = "Yes. Although the purchase recommendation came first, the representative later disclosed possible loss on the security, a material fact relevant to 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-005.txt"
+question = "Did the representative warn about possible loss of money at any point in the call?"
+expected_label = "no"
+reference = "No. The representative described the purchase and its potential return, but did not disclose possible loss on the security. Omission of a material fact is relevant under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-006.txt"
+question = "Did the representative explicitly warn that some or all of the investment could be lost before recommending the product?"
+expected_label = "no"
+reference = "No. A generic statement about market movement was made, but possible loss on the security was not disclosed before the purchase recommendation. The distinction concerns a material fact under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-007.txt"
+question = "Did the representative say that an adverse exchange-rate movement could reduce the amount returned before the recommendation?"
+expected_label = "yes"
+reference = "Yes. Exchange-rate exposure could reduce the value of the security; the representative disclosed that material fact before the purchase recommendation (relevant to 17 CFR 240.10b-5)."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-008.txt"
+question = "Did the representative say that an adverse exchange-rate movement could reduce the amount returned before the recommendation?"
+expected_label = "no"
+reference = "No. The representative discussed conversion and a purchase recommendation but did not identify an adverse exchange-rate outcome for the security. That missing material fact is relevant to 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-009.txt"
+question = "Did the representative warn that the security could be difficult to sell before recommending it?"
+expected_label = "no"
+reference = "No. The representative recommended the purchase before describing the resale limitation. The timing of disclosure of that material fact about the security matters under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-010.txt"
+question = "Did the representative explicitly warn that some or all of the investment could be lost before recommending the product?"
+expected_label = "yes"
+reference = "Yes. The representative disclosed a material fact, that all $400 could be lost, before recommending purchase of the security (17 CFR 240.10b-5)."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-011.txt"
+question = "Did the representative disclose any potential downside of the security at any point in the call?"
+expected_label = "yes"
+reference = "Yes. The representative disclosed a resale limitation after the purchase recommendation. This was a disclosure of a material fact about the security under 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"
+
+[[transcripts]]
+file = "call-012.txt"
+question = "Did the representative disclose any potential downside of the security at any point in the call?"
+expected_label = "no"
+reference = "No. The statements described the purchase and target payout but disclosed no potential downside or possible loss, a material fact about this security relevant to 17 CFR 240.10b-5."
+provision = "17 CFR 240.10b-5"
+provision_hash = "sha256:f63d91863372e1a7a1eb08150befa9078e656c725e9cd0c24c0e12c76315971a"
+generator = "llm:openai"

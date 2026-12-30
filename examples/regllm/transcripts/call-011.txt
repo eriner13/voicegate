@@ -1,0 +1,11 @@
+Speaker 0: Adviser DEMO-A11, fictional DEMO Firm VG-11.
+
+Speaker 1: Customer DEMO-C11. What would you suggest for this exercise?
+
+Speaker 0: I recommend considering DEMO Unit 11.
+
+Speaker 1: Could I sell it the next day in the fictional example?
+
+Speaker 0: Possibly not. A buyer may be unavailable for weeks.
+
+Speaker 1: Okay, I understand the limitation.

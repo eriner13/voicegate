@@ -9,6 +9,8 @@ versions may contain breaking changes.
 
 ### Added
 
+- Synthetic call transcript examples with per-record labels and a deterministic Python exporter for RegLLM (#35).
+
 - `GET /jobs/{id}/transcript` accepts optional `from` and `to` times in seconds.
   JSON and plain text include a source reference to the full stored transcript.
 - tinyasr is the default ASR engine: CPU-only INT4 models, 75 languages, tinylid

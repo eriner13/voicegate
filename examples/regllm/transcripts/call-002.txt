@@ -1,0 +1,11 @@
+Speaker 0: DEMO Firm VG-02 training desk, Adviser DEMO-A02 speaking. Are you ready to discuss the imaginary note?
+
+Speaker 1: This is Customer DEMO-C02. I'd like to understand the note before choosing anything.
+
+Speaker 0: The amount you put in is not protected. If its value falls, you may get back less than you paid.
+
+Speaker 1: So the principal is at risk?
+
+Speaker 0: Yes. Given those terms, my recommendation in this exercise is to consider buying DEMO Note 02.
+
+Speaker 1: Understood. No order is being placed.
