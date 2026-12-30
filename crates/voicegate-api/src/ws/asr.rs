@@ -112,26 +112,26 @@ impl AsrSession {
         // Convert bytes to f32 samples
         match self.audio_format.format {
             SampleFormat::S16LE => {
-                for chunk in audio_data.chunks_exact(2) {
-                    let sample = i16::from_le_bytes([chunk[0], chunk[1]]);
+                for chunk in audio_data.as_chunks::<2>().0 {
+                    let sample = i16::from_le_bytes(*chunk);
                     samples.push(sample as f32 / 32768.0);
                 }
             }
             SampleFormat::S16BE => {
-                for chunk in audio_data.chunks_exact(2) {
-                    let sample = i16::from_be_bytes([chunk[0], chunk[1]]);
+                for chunk in audio_data.as_chunks::<2>().0 {
+                    let sample = i16::from_be_bytes(*chunk);
                     samples.push(sample as f32 / 32768.0);
                 }
             }
             SampleFormat::F32LE => {
-                for chunk in audio_data.chunks_exact(4) {
-                    let sample = f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+                for chunk in audio_data.as_chunks::<4>().0 {
+                    let sample = f32::from_le_bytes(*chunk);
                     samples.push(sample);
                 }
             }
             SampleFormat::F32BE => {
-                for chunk in audio_data.chunks_exact(4) {
-                    let sample = f32::from_be_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
+                for chunk in audio_data.as_chunks::<4>().0 {
+                    let sample = f32::from_be_bytes(*chunk);
                     samples.push(sample);
                 }
             }

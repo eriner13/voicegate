@@ -55,6 +55,8 @@ async fn health() -> impl IntoResponse {
 }
 
 /// GET /health/ready - Readiness check (all dependencies)
+// axum sends the error tuple as the response itself, so boxing it would not help.
+#[allow(clippy::result_large_err)]
 async fn readiness(
     State(state): State<Arc<AppState>>,
 ) -> Result<impl IntoResponse, (StatusCode, Json<HealthResponse>)> {
