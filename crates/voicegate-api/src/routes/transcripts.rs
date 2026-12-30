@@ -30,6 +30,7 @@ pub fn router() -> Router<Arc<AppState>> {
 /// Query parameters for captions
 #[derive(Debug, Deserialize)]
 pub struct CaptionsQuery {
+    #[allow(dead_code)] // accepted for API-shape compatibility; not used yet
     pub speaker_channel: Option<u32>,
 }
 

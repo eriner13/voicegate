@@ -10,10 +10,10 @@ pub async fn get_account(state: &AppState, tenant_id: &str) -> Result<Account, V
 
     // Check local sled cache first
     let cache_key = format!("account:{}", tenant_id);
-    if let Ok(Some(data)) = state.cache.get(&cache_key) {
-        if let Ok(account) = serde_json::from_slice::<Account>(&data) {
-            return Ok(account);
-        }
+    if let Ok(Some(data)) = state.cache.get(&cache_key)
+        && let Ok(account) = serde_json::from_slice::<Account>(&data)
+    {
+        return Ok(account);
     }
 
     // Fetch from S3 (simulating control plane)

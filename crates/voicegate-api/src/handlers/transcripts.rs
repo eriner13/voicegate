@@ -36,20 +36,16 @@ pub async fn get_transcript(
     }
 
     match metadata.job.status {
-        JobStatus::InProgress => {
-            return Err(VoicegateError::Conflict(
-                "Job not yet completed".to_string(),
-            ));
-        }
-        JobStatus::Failed => {
-            return Err(VoicegateError::Conflict(format!(
-                "Job failed: {}",
-                metadata
-                    .job
-                    .failure
-                    .unwrap_or_else(|| "Unknown error".to_string())
-            )));
-        }
+        JobStatus::InProgress => Err(VoicegateError::Conflict(
+            "Job not yet completed".to_string(),
+        )),
+        JobStatus::Failed => Err(VoicegateError::Conflict(format!(
+            "Job failed: {}",
+            metadata
+                .job
+                .failure
+                .unwrap_or_else(|| "Unknown error".to_string())
+        ))),
         JobStatus::Transcribed => {
             // Fetch transcript from S3
             let transcript_key = format!("jobs/{}/transcript.json", job_id);

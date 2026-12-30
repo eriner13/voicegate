@@ -3,7 +3,7 @@
 use crate::state::AppState;
 
 /// Validate access token for WebSocket connection
-pub async fn validate_token(state: &AppState, token: &str) -> Result<String, String> {
+pub async fn validate_token(_state: &AppState, token: &str) -> Result<String, String> {
     // Same validation as HTTP auth, but for WebSocket query parameter
 
     if !token.starts_with("voicegate_") {

@@ -23,6 +23,6 @@ async fn get_account(
 ) -> Result<impl IntoResponse, (StatusCode, Json<ApiError>)> {
     handlers::account::get_account(&state, &user.tenant_id)
         .await
-        .map(|account| Json(account))
+        .map(Json)
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, Json(e.into())))
 }

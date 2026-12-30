@@ -17,6 +17,7 @@ use crate::state::AppState;
 
 /// Authenticated user extracted from request
 #[derive(Debug, Clone)]
+#[allow(dead_code)] // hosted-era balance fields; removed with the usage-accounting rework (#23)
 pub struct AuthenticatedUser {
     pub tenant_id: String,
     pub api_key: String,
@@ -25,6 +26,7 @@ pub struct AuthenticatedUser {
     pub free_balance_seconds: i64,
 }
 
+#[allow(dead_code)] // see #23
 impl AuthenticatedUser {
     /// Total available balance (free + paid)
     pub fn total_balance(&self) -> i64 {
@@ -114,12 +116,13 @@ impl FromRequestParts<Arc<AppState>> for AuthenticatedUser {
 }
 
 /// Check if user has sufficient balance for estimated duration
+#[allow(dead_code)] // see #23
 pub fn check_balance(user: &AuthenticatedUser, estimated_duration: f64) -> Result<(), ApiError> {
     let required = estimated_duration.ceil() as i64;
     if user.total_balance() < required {
         return Err(ApiError::new(
             "insufficient_balance",
-            &format!(
+            format!(
                 "Insufficient balance. Required: {}s, Available: {}s",
                 required,
                 user.total_balance()

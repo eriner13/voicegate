@@ -6,6 +6,10 @@
 //! Also exposes an internal HTTP API for service-to-service communication
 //! with the API Gateway and Worker.
 
+// Tenant, quota and reporting helpers here are scaffolding for the tenant CLI (#18)
+// and the usage-accounting rework (#23), and are not called yet.
+#![allow(dead_code)]
+
 use std::sync::Arc;
 
 use tokio::signal;

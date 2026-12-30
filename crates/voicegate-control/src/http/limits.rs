@@ -52,17 +52,17 @@ pub async fn check_limits(
     match request.action.as_str() {
         "job_submit" => {
             // Check max audio duration if estimated duration provided
-            if let Some(duration) = request.estimated_duration_seconds {
-                if duration > limits.max_audio_duration_seconds as f64 {
-                    return Ok(Json(CheckLimitsResponse {
-                        allowed: false,
-                        reason: Some(format!(
-                            "Audio duration ({:.0}s) exceeds maximum allowed ({}s)",
-                            duration, limits.max_audio_duration_seconds
-                        )),
-                        retry_after_seconds: None,
-                    }));
-                }
+            if let Some(duration) = request.estimated_duration_seconds
+                && duration > limits.max_audio_duration_seconds as f64
+            {
+                return Ok(Json(CheckLimitsResponse {
+                    allowed: false,
+                    reason: Some(format!(
+                        "Audio duration ({:.0}s) exceeds maximum allowed ({}s)",
+                        duration, limits.max_audio_duration_seconds
+                    )),
+                    retry_after_seconds: None,
+                }));
             }
 
             // TODO: Implement actual rate limiting with Redis/sliding window

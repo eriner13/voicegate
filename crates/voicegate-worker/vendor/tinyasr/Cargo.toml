@@ -7,7 +7,7 @@
 # rustfmt.toml that turns formatting off for this directory. crate-type is
 # reduced to rlib, the [profile.release] section is removed (profiles of non-root
 # packages are ignored by cargo), publish = false is added, a [lints] section is
-# added (allows one upstream dead_code warning and clippy lints, so the vendored code
+# added (allows upstream dead_code and unused_mut warnings and clippy lints, so the vendored code
 # is not linted as voicegate code), and these comments are added. src/ and LICENSE are
 # unmodified.
 [package]
@@ -32,6 +32,7 @@ c-api = []
 
 [lints.rust]
 dead_code = "allow"
+unused_mut = "allow"
 
 [lints.clippy]
 all = "allow"

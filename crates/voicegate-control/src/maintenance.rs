@@ -56,7 +56,7 @@ async fn check_s3() -> (String, Option<String>) {
 }
 
 /// Run cleanup tasks
-async fn run_cleanup(db: &Database) {
+async fn run_cleanup(_db: &Database) {
     tracing::info!("Running cleanup tasks");
 
     // Clean up old usage records (already rolled up to DuckDB)
@@ -72,7 +72,7 @@ async fn run_cleanup(db: &Database) {
 }
 
 /// Reset free tier balances monthly
-async fn reset_free_tier_balances(db: &Database) {
+async fn reset_free_tier_balances(_db: &Database) {
     // Check if it's the first day of the month
     let now = chrono::Utc::now();
     if now.day() != 1 {
@@ -97,7 +97,7 @@ pub async fn cleanup_expired_s3_jobs(_bucket: &str, _max_age_days: i64) {
 }
 
 /// Quota enforcement - check and enforce monthly limits
-pub async fn enforce_quotas(db: &Database) {
+pub async fn enforce_quotas(_db: &Database) {
     // Check tenants approaching monthly limits
     // Send warnings at 80%, 90%, 100%
     // Disable API access at 100% for limited plans

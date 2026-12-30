@@ -20,7 +20,7 @@ use serde::Deserialize;
 use crate::handlers;
 use crate::middleware::auth::AuthenticatedUser;
 use crate::state::AppState;
-use voicegate_common::{ApiError, Job, JobSubmitRequest};
+use voicegate_common::{ApiError, JobSubmitRequest};
 
 pub fn router() -> Router<Arc<AppState>> {
     Router::new()
@@ -93,7 +93,7 @@ async fn list_jobs(
         query.starting_after.as_deref(),
     )
     .await
-    .map(|jobs| Json(jobs))
+    .map(Json)
     .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, Json(e.into())))
 }
 
@@ -105,7 +105,7 @@ async fn get_job(
 ) -> Result<impl IntoResponse, (StatusCode, Json<ApiError>)> {
     handlers::jobs::get_job(&state, &user.tenant_id, &job_id)
         .await
-        .map(|job| Json(job))
+        .map(Json)
         .map_err(|e| match e {
             voicegate_common::VoicegateError::NotFound(_) => {
                 (StatusCode::NOT_FOUND, Json(e.into()))

@@ -49,6 +49,10 @@ versions may contain breaking changes.
 
 ### Fixed
 
+- CI is green: clippy passes with `-D warnings` across the workspace, the
+  `test_detect_mp3_id3` fixture is a realistic length, and `cargo audit` passes
+  after a lockfile update and `rusqlite` 0.32 -> 0.44 (bundled SQLite)
+  (#1, #2, #3, #4, #42).
 - The api and worker read `VOICEGATE_REDIS_URL`, `VOICEGATE_S3_*`, `VOICEGATE_HOST`
   and `VOICEGATE_PORT` from the environment; before, they always used built-in
   defaults and could not reach Redis in a container.

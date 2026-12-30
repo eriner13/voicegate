@@ -301,7 +301,9 @@ mod tests {
 
     #[test]
     fn test_detect_mp3_id3() {
-        let mp3_header = b"ID3\x04\x00\x00\x00\x00\x00\x00";
+        // A 10-byte ID3v2 header followed by the start of an MPEG frame; real files
+        // are always longer than the 12-byte minimum that detect_format checks.
+        let mp3_header = b"ID3\x04\x00\x00\x00\x00\x00\x00\xff\xfb";
         let processor = AudioProcessor::new();
         let format = processor.detect_format(mp3_header).unwrap();
         assert!(matches!(format, AudioFormat::Mp3));

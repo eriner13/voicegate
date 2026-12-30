@@ -23,16 +23,6 @@ impl OutputFormat {
             OutputFormat::Vtt => transcript.to_vtt(),
         }
     }
-
-    /// Get the file extension for this format
-    pub fn file_extension(&self) -> &'static str {
-        match self {
-            OutputFormat::Json => "json",
-            OutputFormat::Text => "txt",
-            OutputFormat::Srt => "srt",
-            OutputFormat::Vtt => "vtt",
-        }
-    }
 }
 
 /// Format a job for terminal output
@@ -149,11 +139,6 @@ pub fn print_success(message: &str) {
 /// Print error message
 pub fn print_error(message: &str) {
     eprintln!("{} {}", "✗".red().bold(), message);
-}
-
-/// Print warning message
-pub fn print_warning(message: &str) {
-    eprintln!("{} {}", "⚠".yellow().bold(), message);
 }
 
 /// Print info message

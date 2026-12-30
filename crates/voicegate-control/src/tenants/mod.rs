@@ -47,7 +47,7 @@ impl TenantService {
     }
 
     /// Get account info for API response
-    pub fn get_account(&self, tenant_id: &str) -> anyhow::Result<Account> {
+    pub fn get_account(&self, _tenant_id: &str) -> anyhow::Result<Account> {
         // This would fetch from DB, simplified for now
         Ok(Account::new(
             "user@example.com".to_string(),
@@ -68,7 +68,7 @@ impl TenantService {
     }
 
     /// Check if tenant has sufficient balance
-    pub fn check_balance(&self, tenant_id: &str, required_seconds: i64) -> anyhow::Result<bool> {
+    pub fn check_balance(&self, _tenant_id: &str, _required_seconds: i64) -> anyhow::Result<bool> {
         // Would check actual balance in DB
         Ok(true)
     }

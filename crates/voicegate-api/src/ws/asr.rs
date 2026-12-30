@@ -20,6 +20,7 @@ pub struct AsrSession {
     audio_format: AudioFormat,
 
     /// Accumulated audio buffer (raw bytes from client)
+    #[allow(dead_code)] // for the tinyasr streaming path (#19)
     audio_buffer: Vec<u8>,
 
     /// Accumulated f32 samples (resampled to 16kHz mono)
@@ -101,7 +102,7 @@ impl AsrSession {
 
     /// Convert raw audio bytes to f32 samples and resample to 16kHz mono
     fn process_raw_audio(&self, audio_data: &[u8]) -> Vec<f32> {
-        let bytes_per_sample = match self.audio_format.format {
+        let _bytes_per_sample = match self.audio_format.format {
             SampleFormat::S16LE | SampleFormat::S16BE => 2,
             SampleFormat::F32LE | SampleFormat::F32BE => 4,
         };

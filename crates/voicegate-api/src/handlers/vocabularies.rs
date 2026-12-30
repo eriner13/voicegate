@@ -81,14 +81,12 @@ pub async fn list_vocabularies(
 
     if let Some(contents) = response.contents {
         for object in contents {
-            if let Some(key) = object.key {
-                if key.ends_with(".json") {
-                    if let Ok(metadata) = get_vocabulary_metadata(state, &key).await {
-                        if metadata.tenant_id == tenant_id {
-                            vocabularies.push(metadata.vocabulary);
-                        }
-                    }
-                }
+            if let Some(key) = object.key
+                && key.ends_with(".json")
+                && let Ok(metadata) = get_vocabulary_metadata(state, &key).await
+                && metadata.tenant_id == tenant_id
+            {
+                vocabularies.push(metadata.vocabulary);
             }
         }
     }

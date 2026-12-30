@@ -38,6 +38,7 @@ pub struct StreamQuery {
     pub language: String,
 
     /// Custom vocabulary ID
+    #[allow(dead_code)] // accepted for API-shape compatibility; not used yet
     pub custom_vocabulary_id: Option<String>,
 }
 

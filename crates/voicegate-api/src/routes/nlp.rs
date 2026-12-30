@@ -140,7 +140,7 @@ async fn fetch_nlp_results(
                 StatusCode::NOT_FOUND,
                 Json(ApiError::new(
                     "not_found",
-                    &format!("Job {} not found", job_id),
+                    format!("Job {} not found", job_id),
                 )),
             )
         })?;
@@ -150,7 +150,7 @@ async fn fetch_nlp_results(
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ApiError::new(
                 "internal_error",
-                &format!("Failed to read job: {}", e),
+                format!("Failed to read job: {}", e),
             )),
         )
     })?;
@@ -161,7 +161,7 @@ async fn fetch_nlp_results(
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(ApiError::new(
                     "internal_error",
-                    &format!("Failed to parse job: {}", e),
+                    format!("Failed to parse job: {}", e),
                 )),
             )
         })?;
@@ -172,7 +172,7 @@ async fn fetch_nlp_results(
             StatusCode::NOT_FOUND,
             Json(ApiError::new(
                 "not_found",
-                &format!("Job {} not found", job_id),
+                format!("Job {} not found", job_id),
             )),
         ));
     }
@@ -208,7 +208,7 @@ async fn fetch_nlp_results(
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ApiError::new(
                 "internal_error",
-                &format!("Failed to read NLP results: {}", e),
+                format!("Failed to read NLP results: {}", e),
             )),
         )
     })?;
@@ -218,7 +218,7 @@ async fn fetch_nlp_results(
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ApiError::new(
                 "internal_error",
-                &format!("Failed to parse NLP results: {}", e),
+                format!("Failed to parse NLP results: {}", e),
             )),
         )
     })?;

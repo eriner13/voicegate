@@ -48,7 +48,7 @@ async fn list_vocabularies(
 ) -> Result<impl IntoResponse, (StatusCode, Json<ApiError>)> {
     handlers::vocabularies::list_vocabularies(&state, &user.tenant_id)
         .await
-        .map(|vocabs| Json(vocabs))
+        .map(Json)
         .map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, Json(e.into())))
 }
 
@@ -60,7 +60,7 @@ async fn get_vocabulary(
 ) -> Result<impl IntoResponse, (StatusCode, Json<ApiError>)> {
     handlers::vocabularies::get_vocabulary(&state, &user.tenant_id, &vocab_id)
         .await
-        .map(|vocab| Json(vocab))
+        .map(Json)
         .map_err(|e| match e {
             voicegate_common::VoicegateError::NotFound(_) => {
                 (StatusCode::NOT_FOUND, Json(e.into()))

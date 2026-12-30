@@ -1,7 +1,6 @@
 //! Job management handlers
 
 use aws_sdk_s3::primitives::ByteStream;
-use uuid::Uuid;
 
 use crate::state::AppState;
 use voicegate_common::{
@@ -102,14 +101,14 @@ pub async fn list_jobs(
 
     if let Some(contents) = response.contents {
         for object in contents {
-            if let Some(key) = object.key {
-                if key.ends_with("/metadata.json") {
-                    // Fetch job metadata
-                    if let Ok(metadata) = get_job_metadata(state, &key).await {
-                        if metadata.tenant_id == tenant_id {
-                            jobs.push(metadata.job);
-                        }
-                    }
+            if let Some(key) = object.key
+                && key.ends_with("/metadata.json")
+            {
+                // Fetch job metadata
+                if let Ok(metadata) = get_job_metadata(state, &key).await
+                    && metadata.tenant_id == tenant_id
+                {
+                    jobs.push(metadata.job);
                 }
             }
         }

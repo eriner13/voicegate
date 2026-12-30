@@ -15,19 +15,15 @@ use serde::{Deserialize as SerdeDeserialize, Serialize as SerdeSerialize};
     Archive,
     Serialize,
     Deserialize,
+    Default,
 )]
 #[serde(rename_all = "snake_case")]
 pub enum AccountPlan {
+    #[default]
     Free,
     Standard,
     Turbo,
     Enterprise,
-}
-
-impl Default for AccountPlan {
-    fn default() -> Self {
-        Self::Free
-    }
 }
 
 /// Account information response (follows the Rev.ai job API shape)

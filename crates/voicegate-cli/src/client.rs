@@ -142,7 +142,7 @@ impl VoicegateClient {
 
         let response = self
             .client
-            .post(&self.url("/jobs"))
+            .post(self.url("/jobs"))
             .header("Authorization", self.auth_header())
             .header("Content-Type", "application/json")
             .json(&body)
@@ -200,7 +200,7 @@ impl VoicegateClient {
 
         let response = self
             .client
-            .post(&self.url("/jobs"))
+            .post(self.url("/jobs"))
             .header("Authorization", self.auth_header())
             .multipart(form)
             .send()
@@ -213,7 +213,7 @@ impl VoicegateClient {
     pub async fn get_job(&self, job_id: &str) -> Result<Job, ClientError> {
         let response = self
             .client
-            .get(&self.url(&format!("/jobs/{}", job_id)))
+            .get(self.url(&format!("/jobs/{}", job_id)))
             .header("Authorization", self.auth_header())
             .send()
             .await?;
@@ -234,7 +234,7 @@ impl VoicegateClient {
 
         let response = self
             .client
-            .get(&self.url(&url))
+            .get(self.url(&url))
             .header("Authorization", self.auth_header())
             .send()
             .await?;
@@ -246,7 +246,7 @@ impl VoicegateClient {
     pub async fn delete_job(&self, job_id: &str) -> Result<(), ClientError> {
         let response = self
             .client
-            .delete(&self.url(&format!("/jobs/{}", job_id)))
+            .delete(self.url(&format!("/jobs/{}", job_id)))
             .header("Authorization", self.auth_header())
             .send()
             .await?;
@@ -264,7 +264,7 @@ impl VoicegateClient {
     pub async fn get_transcript(&self, job_id: &str) -> Result<Transcript, ClientError> {
         let response = self
             .client
-            .get(&self.url(&format!("/jobs/{}/transcript", job_id)))
+            .get(self.url(&format!("/jobs/{}/transcript", job_id)))
             .header("Authorization", self.auth_header())
             .header("Accept", "application/vnd.rev.transcript.v1.0+json")
             .send()
@@ -277,7 +277,7 @@ impl VoicegateClient {
     pub async fn get_account(&self) -> Result<Account, ClientError> {
         let response = self
             .client
-            .get(&self.url("/account"))
+            .get(self.url("/account"))
             .header("Authorization", self.auth_header())
             .send()
             .await?;

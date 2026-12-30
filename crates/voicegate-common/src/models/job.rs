@@ -22,20 +22,15 @@ pub enum JobType {
 }
 
 /// Job priority level
-#[derive(Debug, Clone, Copy, PartialEq, Eq, SerdeSerialize, SerdeDeserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, SerdeSerialize, SerdeDeserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum JobPriority {
     Realtime,
     High,
+    #[default]
     Standard,
     Low,
     Batch,
-}
-
-impl Default for JobPriority {
-    fn default() -> Self {
-        Self::Standard
-    }
 }
 
 /// Job submit request (follows the Rev.ai job API shape)
