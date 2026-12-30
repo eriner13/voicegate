@@ -15,6 +15,9 @@ concurrency:
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
+  # Use the bindings that ship with whisper-rs-sys instead of generating them with
+  # bindgen on the runner; generated bindings depend on the runner's libclang.
+  WHISPER_DONT_GENERATE_BINDINGS: "1"
   # voicegate-control links a prebuilt libduckdb (the duckdb crate is used
   # without its "bundled" feature). Keep in step with docker/Dockerfile.control.
   DUCKDB_VERSION: "1.4.4"
@@ -34,9 +37,12 @@ jobs:
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2
+        with:
+          # Bumped when a cached build-script output goes stale (whisper-rs-sys bindings).
+          prefix-key: v1-rust
 
-      # whisper-rs-sys generates its bindings with bindgen (needs libclang) and
-      # builds whisper.cpp with cmake, as in docker/Dockerfile.api.
+      # whisper-rs-sys builds whisper.cpp with cmake and a C/C++ compiler, as in
+      # docker/Dockerfile.api (its bindings come bundled; see WHISPER_DONT_GENERATE_BINDINGS).
       - name: Install build tools
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang libclang-dev cmake
 
